@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía de presentación: control del péndulo del QUBE-Servo 3 con DQN</title>
+<style>
+  @page { size: Letter; }
+  :root { --rojo: #EE3D42; --negro: #231F20; --texto: #3f3a38; --gris: #82786F; --borde: #E5E2E0; --claro: #F7F6F5; }
+  * { box-sizing: border-box; }
+  body { font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.5; color: var(--texto); margin: 0; }
+  h1 { font-size: 23pt; line-height: 1.2; color: var(--negro); margin: 0 0 6pt; letter-spacing: -0.4pt; }
+  h2 { font-size: 15pt; color: var(--negro); margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--rojo); break-after: avoid; }
+  h3 { font-size: 11.5pt; color: var(--negro); margin: 14pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
+  li { margin-bottom: 3pt; }
+  section { break-before: page; }
+  section.primera, section.continua { break-before: auto; }
+  section.continua { margin-top: 14pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9pt; break-inside: avoid; }
+  table.larga { break-inside: auto; }
+  tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+  th { background: var(--rojo); color: #fff; text-align: left; padding: 5pt 7pt; font-weight: 600; }
+  td { padding: 5pt 7pt; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  tr:nth-child(even) td { background: #FAF9F8; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .portada { padding-top: 46mm; }
+  .portada .sup { color: var(--rojo); font-weight: 700; letter-spacing: 1.2pt; text-transform: uppercase; font-size: 9.5pt; }
+  .portada h1 { font-size: 30pt; margin-top: 8pt; }
+  .portada .sub { font-size: 13pt; color: var(--gris); margin-bottom: 22pt; }
+  .caja { border: 1px solid var(--borde); border-left: 4px solid var(--rojo); background: var(--claro); padding: 8pt 11pt; margin: 8pt 0 10pt; border-radius: 0 5pt 5pt 0; break-inside: avoid; }
+  .caja.aviso { border-left-color: #D9A21B; background: #FFF8E8; }
+  .caja.dato { border-left-color: #2F5D8A; background: #EEF4FA; }
+  .caja > :last-child { margin-bottom: 0; }
+  .caja b.t { color: var(--negro); }
+  .tarjetas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; margin: 10pt 0 12pt; }
+  .tarjeta { border: 1px solid var(--borde); border-top: 3px solid var(--rojo); border-radius: 5pt; padding: 7pt 8pt; }
+  .tarjeta .v { display: block; font-size: 15pt; font-weight: 700; color: var(--negro); line-height: 1.2; }
+  .tarjeta .e { display: block; font-size: 8.3pt; line-height: 1.35; margin-top: 3pt; }
+  .eti { display: inline-block; font-size: 7pt; font-weight: 700; letter-spacing: 0.3pt; text-transform: uppercase; padding: 1pt 5pt; border-radius: 99pt; white-space: nowrap; }
+  .sim { color: #2F5D8A; background: #E8F0F8; }
+  .fis { color: #1F6B45; background: #E4F4EA; }
+  .des { color: #6B625C; background: #EEEBE9; }
+  .formula { font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5pt; background: #fff; border: 1px solid var(--borde); border-radius: 5pt; padding: 6pt 10pt; margin: 5pt 0 8pt; text-align: center; break-inside: avoid; }
+  .formula i { font-style: italic; }
+  figure { margin: 8pt 0 10pt; text-align: center; break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid var(--borde); border-radius: 4pt; }
+  figcaption { font-size: 8.6pt; color: var(--gris); margin-top: 4pt; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; align-items: start; }
+  .paso { display: grid; grid-template-columns: 62pt 1fr; gap: 8pt; padding: 6pt 0; border-bottom: 1px solid var(--borde); break-inside: avoid; }
+  .paso .n { font-weight: 700; color: var(--rojo); font-size: 9.5pt; }
+  .paso p { margin-bottom: 3pt; }
+  .pregunta { break-inside: avoid; margin-bottom: 9pt; }
+  .pregunta .q { font-weight: 700; color: var(--negro); margin-bottom: 2pt; }
+  .indice li { margin-bottom: 2pt; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #F1EFED; padding: 0 3pt; border-radius: 3pt; }
+  .peq { font-size: 8.8pt; color: var(--gris); }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ PORTADA -->
+<section class="primera portada">
+  <div class="sup">Proyecto final · Control Inteligente · Equipo 3</div>
+  <h1>Control del péndulo invertido del QUBE-Servo 3 con una red DQN</h1>
+  <div class="sub">Guía para preparar la presentación: cómo funciona, cómo se diseñó y por qué DQN</div>
+
+  <div class="caja">
+    <p><b class="t">Para qué sirve esta guía.</b> Reúne en un solo lugar lo que conviene tener claro antes de presentar: qué hace el sistema, cómo aprende la red, por qué se eligió DQN frente a Q-learning y SARSA, qué se probó en cada etapa y qué se puede afirmar con seguridad.</p>
+  </div>
+
+  <h3>Contenido</h3>
+  <ol class="indice">
+    <li>El proyecto en una página</li>
+    <li>Cómo funciona el sistema</li>
+    <li>Cómo aprende la red</li>
+    <li>Q-learning, SARSA y DQN: en qué se diferencian y por qué DQN funcionó mejor</li>
+    <li>El proceso de diseño, paso a paso</li>
+    <li>El filtro que protege al motor</li>
+    <li>Qué se puede afirmar y qué no</li>
+    <li>Preguntas probables y cómo responderlas</li>
+    <li>Guion sugerido y glosario</li>
+  </ol>
+
+  <p class="peq" style="margin-top: 18pt;">Las cifras llevan su procedencia: <span class="eti sim">Simulación</span> para pruebas numéricas y <span class="eti fis">Equipo físico</span> para lo medido u observado en el QUBE-Servo 3.</p>
+</section>
+
+<!-- ============================================================ 1 -->
+<section>
+  <h2>1. El proyecto en una página</h2>
+  <p><b>El problema.</b> El QUBE-Servo 3 tiene un motor que gira un brazo horizontal, y en la punta del brazo cuelga un péndulo libre. El objetivo es mantener el péndulo vertical hacia arriba, que es una posición inestable, moviendo solo el brazo. La versión completa empieza con el péndulo colgando y lo levanta sola.</p>
+  <p><b>La solución.</b> Una red neuronal entrenada con Deep Q-Learning (DQN) decide el voltaje del motor. Recibe los ángulos y las velocidades y elige un voltaje entre un conjunto fijo de niveles. Se entrena en Python sobre un modelo no lineal de la planta, se exporta a un archivo <code>.mat</code> y se ejecuta dentro de un bloque de Simulink conectado al equipo con QUARC.</p>
+  <p><b>La idea central.</b> La red es el controlador completo: no hay un regulador lineal detrás. Por eso se le llamó control inverso, del estado medido directamente al voltaje.</p>
+
+  <div class="tarjetas">
+    <div class="tarjeta"><span class="v">99.6 %</span><span class="e">de éxito del DQN de balance en 500 casos con parámetros variados ±15 %</span><span class="eti sim">Simulación</span></div>
+    <div class="tarjeta"><span class="v">8 %</span><span class="e">de éxito del Q-learning tabular en una prueba equivalente</span><span class="eti sim">Simulación</span></div>
+    <div class="tarjeta"><span class="v">96 %</span><span class="e">de éxito de la red que levanta y balancea, en 1 000 QUBE aleatorios</span><span class="eti sim">Simulación</span></div>
+    <div class="tarjeta"><span class="v">0.75° · 0.73°</span><span class="e">de error RMS del modelo frente a lo medido en brazo y péndulo</span><span class="eti fis">Equipo físico</span></div>
+  </div>
+
+  <h3>Las tres ideas que hay que saber explicar</h3>
+  <ol>
+    <li><b>Por qué una red y no una tabla.</b> El estado es continuo y tiene varias variables. Una tabla lo divide en casillas y no generaliza entre ellas. Una red sí interpola, y eso marcó la diferencia entre 8 % y 99 %.</li>
+    <li><b>Por qué la simulación no bastó.</b> La primera red funcionaba en simulación y temblaba en el equipo. Hubo que averiguar en qué se diferenciaba el equipo del modelo, y entrenar con esas diferencias incluidas.</li>
+    <li><b>Por qué un filtro, y cuál.</b> La red elige entre voltajes fijos, así que su salida cambia en escalones. Un filtro los suaviza y protege al motor, pero añade retraso. El filtro adecuado depende de cuánto retraso tiene ya el lazo.</li>
+  </ol>
+
+  <div class="caja aviso">
+    <p><b class="t">Lo que conviene decir con claridad.</b> Casi todos los porcentajes son de simulación. En el equipo físico se observó el balance y se midió una corrida. No se probó SARSA. La sección 7 detalla qué se puede afirmar.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section>
+  <h2>2. Cómo funciona el sistema</h2>
+
+  <h3>Las señales</h3>
+  <table>
+    <thead><tr><th>Símbolo</th><th>Qué es</th><th>De dónde sale</th></tr></thead>
+    <tbody>
+    <tr><td>θ</td><td>Ángulo del brazo</td><td>Encoder del motor, 2048 cuentas por vuelta (0.176° por cuenta)</td></tr>
+    <tr><td>α</td><td>Ángulo del péndulo. α = 0 es arriba y ±180° es colgando</td><td>Encoder del péndulo, misma resolución</td></tr>
+    <tr><td>Velocidades</td><td>Qué tan rápido cambian θ y α</td><td>No se miden: las estima un observador a partir de los ángulos</td></tr>
+    <tr><td>V<sub>m</sub></td><td>Voltaje del motor, entre −10 V y +10 V</td><td>Lo decide la red</td></tr>
+  </tbody></table>
+
+  <h3>El lazo de control</h3>
+  <figure>
+    <svg viewBox="0 0 760 210" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Arial" font-size="12">
+      <defs><marker id="f" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#82786F"/></marker></defs>
+      <rect x="150" y="14" width="456" height="112" rx="8" fill="#FBF3F3" stroke="#EE3D42" stroke-dasharray="5 4"/>
+      <text x="378" y="32" text-anchor="middle" fill="#C92F35" font-weight="700">Bloque de control en Simulink (cada 2 ms)</text>
+      <g fill="#fff" stroke="#82786F">
+        <rect x="166" y="48" width="98" height="60" rx="6"/>
+        <rect x="282" y="48" width="98" height="60" rx="6"/>
+        <rect x="398" y="48" width="92" height="60" rx="6"/>
+        <rect x="508" y="48" width="84" height="60" rx="6"/>
+        <rect x="14" y="48" width="104" height="60" rx="6"/>
+        <rect x="636" y="48" width="110" height="60" rx="6"/>
+      </g>
+      <g text-anchor="middle" fill="#231F20">
+        <text x="215" y="74">Quitar el salto</text><text x="215" y="90">de ±180° a α</text>
+        <text x="331" y="74">Observadores</text><text x="331" y="90">de velocidad</text>
+        <text x="444" y="68" font-weight="700">Red DQN</text><text x="444" y="84">decide cada</text><text x="444" y="99">10 ms</text>
+        <text x="550" y="74">Filtro</text><text x="550" y="90">pasa bajas</text>
+        <text x="66" y="74">Encoders</text><text x="66" y="90">θ y α</text>
+        <text x="691" y="68" font-weight="700">Motor,</text><text x="691" y="84">brazo y</text><text x="691" y="99">péndulo</text>
+      </g>
+      <g stroke="#82786F" stroke-width="1.6" fill="none" marker-end="url(#f)">
+        <path d="M118,78 H164"/><path d="M264,78 H280"/><path d="M380,78 H396"/><path d="M490,78 H506"/><path d="M592,78 H634"/>
+        <path d="M691,108 V172 H66 V110"/>
+      </g>
+      <text x="378" y="166" text-anchor="middle" fill="#82786F">El movimiento del brazo y del péndulo vuelve a medirse</text>
+      <text x="614" y="70" text-anchor="middle" fill="#82786F" font-size="11">V</text>
+      <text x="141" y="70" text-anchor="middle" fill="#82786F" font-size="11">θ, α</text>
+    </svg>
+    <figcaption>Figura 1. Lazo de control. Todo lo que está dentro del recuadro punteado es un solo bloque de Simulink.</figcaption>
+  </figure>
+
+  <p>En cada paso de 2 ms el bloque hace cuatro cosas:</p>
+  <ol>
+    <li><b>Quita el salto del ángulo.</b> El modelo del laboratorio entrega α entre −180° y +180°. Cuando el péndulo pasa por abajo, el valor salta de un extremo al otro. El bloque lo convierte en un ángulo continuo para no confundir al observador.</li>
+    <li><b>Estima las velocidades.</b> Usa el observador de tercer orden del proyecto, en dos versiones: una lenta, con poco ruido, y una rápida, con poco retraso. La red recibe las dos.</li>
+    <li><b>Evalúa la red cada 10 ms.</b> Entre decisiones mantiene el voltaje elegido.</li>
+    <li><b>Filtra la salida.</b> Un pasa bajas de segundo orden suaviza los escalones antes de enviarlos al motor.</li>
+  </ol>
+
+  <h3>La red</h3>
+  <table>
+    <thead><tr><th></th><th>DQN de balance</th><th>Red que levanta y balancea (entrenamiento 4)</th></tr></thead>
+    <tbody>
+    <tr><td>Entradas</td><td>4: θ, α y sus dos velocidades</td><td>10: θ, sen α, cos α, cuatro velocidades (lenta y rápida), voltaje anterior y estado del filtro</td></tr>
+    <tr><td>Capas ocultas</td><td>2 de 128 neuronas</td><td>2 de 256 neuronas</td></tr>
+    <tr><td>Salidas</td><td>11 valores Q, uno por voltaje</td><td>15 valores Q, uno por voltaje</td></tr>
+    <tr><td>Voltajes</td><td>±10, ±6, ±3, ±1.5, ±0.5 y 0 V</td><td>±10, ±6, ±3.5, ±2, ±1, ±0.5, ±0.2 y 0 V</td></tr>
+    <tr><td>Cuándo actúa</td><td>Solo si |α| ≤ 15°</td><td>Siempre, desde el péndulo colgando</td></tr>
+  </tbody></table>
+  <p>La red no calcula un voltaje: calcula cuánto vale a largo plazo cada voltaje posible en el estado actual, y se aplica el de mayor valor. Se usan sen α y cos α porque así el estado de abajo (+180° o −180°) se ve igual desde los dos lados.</p>
+
+  <div class="caja dato">
+    <p><b class="t">Seguridad.</b> Si el brazo pasa de ±150°, el bloque pone el voltaje en cero hasta reiniciar.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section>
+  <h2>3. Cómo aprende la red</h2>
+
+  <h3>El planteamiento de aprendizaje por refuerzo</h3>
+  <table>
+    <thead><tr><th>Elemento</th><th>En este proyecto</th></tr></thead>
+    <tbody>
+    <tr><td>Agente</td><td>La red que decide el voltaje.</td></tr>
+    <tr><td>Entorno</td><td>El modelo no lineal del QUBE en Python, con encoders, observadores y filtro, integrado cada 2 ms.</td></tr>
+    <tr><td>Estado u observación</td><td>Lo que mediría el equipo real: ángulos cuantizados y velocidades estimadas.</td></tr>
+    <tr><td>Acción</td><td>Uno de los voltajes disponibles, mantenido durante 10 ms.</td></tr>
+    <tr><td>Recompensa</td><td>Un número por cada decisión. Es alto cuando el péndulo está arriba, quieto, con el brazo centrado y poco voltaje.</td></tr>
+    <tr><td>Episodio</td><td>Una simulación de unos segundos. Termina antes, con castigo, si el brazo se sale de su rango.</td></tr>
+  </tbody></table>
+
+  <h3>La recompensa</h3>
+  <p>Para el balance, la recompensa de cada decisión es 1 menos un costo cuadrático, y vale −10 si el péndulo cae:</p>
+  <div class="formula"><i>r</i> = 1 − (θ² + 20 α² + 0.05 θ̇² + 0.05 α̇² + 0.002 <i>V</i>²)</div>
+  <p>El peso de α es el mayor porque mantener el péndulo arriba es lo principal. Para el levantamiento se suma un término que crece conforme el péndulo sube, un bono cuando está arriba y quieto, y un castigo a los cambios bruscos de voltaje.</p>
+
+  <h3>Qué es el valor Q</h3>
+  <p>Q(<i>s</i>, <i>a</i>) es la recompensa total que se espera obtener si en el estado <i>s</i> se elige la acción <i>a</i> y después se sigue actuando bien. Si se conoce Q, controlar es fácil: en cada estado se elige la acción con mayor Q. Todo el aprendizaje consiste en estimar Q.</p>
+
+  <h3>DQN paso a paso</h3>
+  <ol>
+    <li><b>Actuar.</b> Se simulan 16 o 32 QUBE en paralelo. Casi siempre se elige la acción de mayor Q, y a veces una al azar para explorar. La exploración baja del 100 % al 5 %.</li>
+    <li><b>Guardar.</b> Cada transición (estado, acción, recompensa, estado siguiente) va a una memoria de hasta un millón de transiciones.</li>
+    <li><b>Aprender.</b> Se toman 256 transiciones al azar de la memoria y se ajusta la red para que su Q se acerque al objetivo:</li>
+  </ol>
+  <div class="formula">objetivo = <i>r</i> + γ · Q<sub>objetivo</sub>(<i>s′</i>, mejor acción según la red)</div>
+  <ol start="4">
+    <li><b>Evaluar.</b> Cada cierto número de pasos se prueba la red sin exploración en un conjunto fijo de casos, y se guarda la mejor versión.</li>
+  </ol>
+
+  <h3>Los cuatro refuerzos que lo hicieron estable</h3>
+  <table>
+    <thead><tr><th>Técnica</th><th>Qué hace</th><th>Por qué se necesitó</th></tr></thead>
+    <tbody>
+    <tr><td>Red objetivo</td><td>El objetivo se calcula con una copia de la red que se actualiza cada 500 o 1 000 ajustes.</td><td>Sin ella la red persigue un objetivo que ella misma mueve.</td></tr>
+    <tr><td>Double DQN</td><td>La red elige la mejor acción y la copia la evalúa.</td><td>Reduce la tendencia a sobrestimar Q.</td></tr>
+    <tr><td>Retornos de varios pasos</td><td>El objetivo suma la recompensa de 8 o 10 decisiones seguidas.</td><td>El efecto de un voltaje tarda en notarse.</td></tr>
+    <tr><td>Objetivos acotados</td><td>El objetivo se limita al rango de valores posibles.</td><td>Evita que un error inicial crezca sin control.</td></tr>
+  </tbody></table>
+  <div class="caja">
+    <p><b class="t">Dato para la presentación.</b> La primera versión del DQN divergió: los valores Q crecieron hasta el orden de 100 000 y la red terminó eligiendo siempre ±10 V. Con los cuatro refuerzos alcanzó 99 %. <span class="eti sim">Simulación</span></p>
+  </div>
+
+  <h3>Dos ideas que mejoran la transferencia al equipo</h3>
+  <ul>
+    <li><b>Aleatorizar la planta.</b> Cada episodio usa un QUBE distinto: otra inercia del brazo, otra fuerza del motor, otro retardo, otra fricción. La red aprende a funcionar en toda esa familia y no solo en el modelo ideal.</li>
+    <li><b>Aprovechar la simetría.</b> El péndulo se comporta igual hacia la izquierda que hacia la derecha. Cada transición se usa también reflejada, lo que duplica los datos y evita un sesgo hacia un lado.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 4 -->
+<section>
+  <h2>4. Q-learning, SARSA y DQN</h2>
+  <p>Los tres estiman el mismo valor Q y eligen la acción con mayor Q. Se diferencian en dos cosas: <b>dónde guardan Q</b> y <b>con qué objetivo lo actualizan</b>.</p>
+
+  <h3>Las reglas de actualización</h3>
+  <p><b>Q-learning.</b> Supone que en el siguiente estado se elegirá la mejor acción:</p>
+  <div class="formula">Q(<i>s</i>,<i>a</i>) ← Q(<i>s</i>,<i>a</i>) + η [ <i>r</i> + γ · máx<sub><i>a′</i></sub> Q(<i>s′</i>,<i>a′</i>) − Q(<i>s</i>,<i>a</i>) ]</div>
+  <p><b>SARSA.</b> Usa la acción <i>a′</i> que realmente se tomó en el siguiente estado, incluida la exploración. Su nombre viene de la secuencia <i>s, a, r, s′, a′</i>:</p>
+  <div class="formula">Q(<i>s</i>,<i>a</i>) ← Q(<i>s</i>,<i>a</i>) + η [ <i>r</i> + γ · Q(<i>s′</i>,<i>a′</i>) − Q(<i>s</i>,<i>a</i>) ]</div>
+  <p><b>DQN.</b> Es Q-learning, pero Q ya no es una tabla sino una red con pesos <i>w</i>. En lugar de corregir una casilla, se ajustan los pesos para reducir el error:</p>
+  <div class="formula">error = [ <i>r</i> + γ · máx<sub><i>a′</i></sub> Q<sub>objetivo</sub>(<i>s′</i>,<i>a′</i>) − Q<sub><i>w</i></sub>(<i>s</i>,<i>a</i>) ]²</div>
+
+  <h3>Comparación</h3>
+  <table class="larga">
+    <thead><tr><th></th><th>Q-learning tabular</th><th>SARSA tabular</th><th>DQN</th></tr></thead>
+    <tbody>
+    <tr><td>Dónde guarda Q</td><td>Tabla: un número por casilla y acción</td><td>Tabla</td><td>Red neuronal</td></tr>
+    <tr><td>Objetivo</td><td>La mejor acción siguiente</td><td>La acción siguiente realmente tomada</td><td>La mejor acción siguiente, con red objetivo</td></tr>
+    <tr><td>Tipo</td><td>Fuera de política</td><td>Dentro de política</td><td>Fuera de política</td></tr>
+    <tr><td>Estado continuo</td><td>Hay que dividirlo en casillas</td><td>Hay que dividirlo en casillas</td><td>Lo recibe directamente</td></tr>
+    <tr><td>Generaliza entre estados parecidos</td><td>No</td><td>No</td><td>Sí</td></tr>
+    <tr><td>Reutiliza experiencia vieja</td><td>Puede</td><td>No directamente</td><td>Sí, con la memoria</td></tr>
+    <tr><td>Riesgo principal</td><td>Tabla demasiado gruesa o demasiado grande</td><td>El mismo, y aprende una política que incluye la exploración</td><td>Inestabilidad del entrenamiento</td></tr>
+    <tr><td>En este proyecto</td><td>Probado: 8 % de éxito</td><td><b>No se probó</b></td><td>Probado: 99 % en balance</td></tr>
+  </tbody></table>
+
+  <h3>Fuera de política y dentro de política</h3>
+  <p><b>Q-learning es fuera de política</b>: aprende el valor de actuar de la mejor forma, aunque los datos vengan de una política que explora. <b>SARSA es dentro de política</b>: aprende el valor de la política que realmente está ejecutando, exploración incluida.</p>
+  <p>Consecuencia práctica: si explorar es peligroso, SARSA aprende a alejarse del peligro, porque sabe que a veces dará un paso al azar. El ejemplo clásico es caminar junto a un precipicio: Q-learning aprende el camino más corto por el borde y SARSA un camino más seguro y más largo. En el péndulo, el precipicio es que se caiga.</p>
+  <p>La otra consecuencia importa más aquí: como Q-learning no depende de quién generó los datos, puede <b>reutilizar experiencia antigua</b>. Esa es la base de la memoria de DQN. SARSA necesita datos de su política actual, así que los datos viejos dejan de servirle.</p>
+</section>
+
+<section class="continua">
+  <h3>Por qué DQN funcionó mejor en este proyecto</h3>
+  <p>La diferencia principal no estuvo en la regla de actualización, sino en <b>cómo se representa Q</b>.</p>
+
+  <p><b>1. El estado es continuo y tiene varias variables.</b> Para el Q-learning tabular se dividió el estado en 7 × 13 × 7 × 11 = 7 007 casillas con 9 voltajes. Es una malla gruesa. Hacerla fina es inviable: con 50 niveles por variable serían más de 6 millones de casillas para solo cuatro variables. La red de levantamiento tiene 10 entradas, y ahí una tabla es imposible.</p>
+
+  <p><b>2. La tabla no generaliza.</b> Cada casilla aprende sola, a partir de las veces que se visita. Tras unos 40 millones de transiciones, cerca de una cuarta parte de las casillas seguía sin visitarse. La red comparte lo aprendido: lo que aprende en un estado mejora su respuesta en los estados vecinos.</p>
+
+  <p><b>3. Dentro de una casilla, la acción es la misma.</b> Cerca del equilibrio hacen falta correcciones pequeñas y distintas para desviaciones de décimas de grado. La tabla da la misma respuesta a todo lo que cae en la casilla, así que corrige de más, se pasa y vuelve. El resultado fue un ciclo de voltajes extremos: el péndulo no caía en el 84 % de los casos, pero solo el 8 % cumplía el criterio de balance con el brazo centrado.</p>
+
+  <p><b>4. La red interpola.</b> El DQN aprendió a usar voltajes de ±0.5 V cerca del equilibrio y voltajes grandes solo lejos de él.</p>
+
+  <p><b>5. Usa mejor los datos.</b> Al ser fuera de política, cada transición se reutiliza muchas veces desde la memoria, se entrena con muchos QUBE en paralelo y cada dato vale también reflejado.</p>
+
+  <table>
+    <thead><tr><th>Prueba de balance</th><th class="num">Q-learning tabular</th><th class="num">DQN</th></tr></thead>
+    <tbody>
+    <tr><td>Éxito en validación durante el entrenamiento <span class="eti sim">Simulación</span></td><td class="num">11.7 %</td><td class="num">98.8 %</td></tr>
+    <tr><td>Monte Carlo en MATLAB, 500 casos con ±15 % <span class="eti sim">Simulación</span></td><td class="num">8.2 %</td><td class="num">99.6 %</td></tr>
+    <tr><td>Comportamiento</td><td class="num">Voltajes extremos, brazo oscilando</td><td class="num">Voltajes pequeños, brazo centrado</td></tr>
+  </tbody></table>
+  <p class="peq">En la corrida en que se compararon directamente, el DQN de ese momento obtuvo 99.8 %. El 99.6 % es de la red final de balance, reentrenada después con el observador del laboratorio.</p>
+
+  <div class="caja aviso">
+    <p><b class="t">¿Y SARSA?</b> No se entrenó, así que no hay un número que mostrar. Lo que se puede razonar es esto: un SARSA tabular habría tenido la misma limitación que el Q-learning tabular, porque el problema era la tabla y no la regla. Quizá habría sido algo más conservador durante la exploración. Existe una versión de SARSA con red neuronal, pero pierde la ventaja de reutilizar la memoria. Si preguntan, la respuesta honesta es que no se probó y por qué no se esperaba una mejora.</p>
+  </div>
+
+  <h3>El costo de DQN</h3>
+  <ul>
+    <li><b>Es menos estable.</b> Combinar una red, un objetivo que depende de la propia red y datos fuera de política puede hacer que el entrenamiento diverja. Pasó en el primer intento.</li>
+    <li><b>Solo maneja acciones discretas.</b> Por eso la salida cambia en escalones y hubo que añadir un filtro. Para voltaje continuo existen otros métodos, como DDPG, TD3 o SAC, que no se usaron porque el proyecto se planteó con Q-learning y DQN.</li>
+    <li><b>No tiene garantía de convergencia.</b> El Q-learning tabular sí la tiene en teoría, pero esa garantía no sirve si la tabla no puede representar una buena solución.</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 5 -->
+<section>
+  <h2>5. El proceso de diseño, paso a paso</h2>
+  <p>Cada paso tuvo la misma forma: se probó algo, se observó un problema, se buscó su causa y se cambió una cosa.</p>
+
+  <div class="paso"><div class="n">Paso 1 <span class="eti des">Descartado</span></div><div>
+    <p><b>Imitar un regulador lineal.</b> La red copiaba al regulador con poco error y aun así fallaba. Un sesgo de 0.1 V en la salida desplazaba el brazo 18°.</p>
+    <p><b>Lo que quedó:</b> forzar la simetría izquierda-derecha. Se descartó porque no es aprendizaje por refuerzo.</p></div></div>
+
+  <div class="paso"><div class="n">Paso 2 <span class="eti des">Descartado</span></div><div>
+    <p><b>Q-learning tabular.</b> Sostenía el péndulo con voltajes extremos. Solo 8 % de éxito. <span class="eti sim">Simulación</span></p>
+    <p><b>Conclusión:</b> hace falta una red que generalice.</p></div></div>
+
+  <div class="paso"><div class="n">Paso 3</div><div>
+    <p><b>DQN de balance.</b> Divergió al principio. Con red objetivo, retornos de varios pasos y objetivos acotados llegó a 98.8 % en validación y 99.6 % en Monte Carlo. <span class="eti sim">Simulación</span></p>
+    <p>El bloque de Simulink dio la misma acción que Python en 200 de 200 estados.</p></div></div>
+
+  <div class="paso"><div class="n">Paso 4<br>Entren. 1</div><div>
+    <p><b>Una sola red que levanta y balancea.</b> 99.7 % en simulación. <span class="eti sim">Simulación</span></p>
+    <p><b>En el equipo:</b> subió tras varios intentos y, arriba, el péndulo osciló entre ±3° y ±8° unas 13 veces por segundo. <span class="eti fis">Equipo físico</span></p>
+    <p><b>Diagnóstico:</b> se simuló la red cambiando una cosa a la vez. Solo un brazo más ligero o un motor más fuerte reproducían ese temblor.</p></div></div>
+
+  <div class="paso"><div class="n">Paso 5<br>Entren. 2</div><div>
+    <p><b>Entrenar con un QUBE distinto en cada episodio.</b> También 15 voltajes y castigo a los cambios bruscos. 99.3 % en simulación. <span class="eti sim">Simulación</span></p>
+    <p><b>En el equipo:</b> con un filtro pasa bajas de 200 rad/s añadido a la salida, sostuvo el péndulo, con una oscilación residual. <span class="eti fis">Equipo físico</span></p></div></div>
+
+  <div class="paso"><div class="n">Paso 6</div><div>
+    <p><b>Modelo oficial de Quanser.</b> Se encontró el modelo no lineal publicado por Quanser. Coincide con el del proyecto salvo en la inercia del brazo, y predice un brazo casi tres veces más sensible al voltaje (57 frente a 21 rad/s² por voltio). Eso coincide con el diagnóstico del paso 4.</p></div></div>
+
+  <div class="paso"><div class="n">Paso 7<br>Entren. 3</div><div>
+    <p><b>Modelo oficial y filtro de 150 rad/s dentro del entrenamiento.</b> 95.9 % en simulación. <span class="eti sim">Simulación</span></p>
+    <p><b>En el equipo:</b> más suave, pero el péndulo subía y se caía pronto. <span class="eti fis">Equipo físico</span></p>
+    <p><b>Diagnóstico:</b> de nuevo una cosa a la vez. Solo un retardo extra de unos 10 ms reproducía la caída.</p></div></div>
+
+  <div class="paso"><div class="n">Paso 8<br>Entren. 4</div><div>
+    <p><b>Entrenar con retardos de hasta 14 ms.</b> El filtro óptimo pasó a 300 rad/s. 96.0 % en simulación, con subida media en 0.95 s. <span class="eti sim">Simulación</span></p></div></div>
+
+  <div class="dos" style="margin-top:10pt">
+    <figure><img src="img/e1-osciloscopio.jpg" alt=""><figcaption>Figura 2. Entrenamiento 1 en el equipo: el ángulo del péndulo oscila unas 13 veces por segundo. <span class="eti fis">Equipo físico</span></figcaption></figure>
+    <figure><img src="img/proceso-e4-simulacion.png" alt=""><figcaption>Figura 3. Entrenamiento 4: levantamiento desde abajo, con el modelo oficial (azul) y con 10 ms de retardo extra (rojo). <span class="eti sim">Simulación</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="continua">
+  <h3>El método de diagnóstico</h3>
+  <p>Es la parte más propia del proyecto y conviene explicarla bien. Cuando el equipo no se comportó como la simulación, no se reentrenó a ciegas. Se tomó la red que fallaba y se simuló cambiando <b>una sola cosa a la vez</b> respecto al modelo, hasta encontrar el cambio que reproducía lo observado.</p>
+
+  <table>
+    <thead><tr><th>Diferencia simulada (red del entrenamiento 1)</th><th class="num">Temblor del péndulo</th><th class="num">Frecuencia</th><th>¿Se parece a lo observado?</th></tr></thead>
+    <tbody>
+    <tr><td>Ninguna</td><td class="num">0.3°</td><td class="num">1 Hz</td><td>No</td></tr>
+    <tr><td>Fricción seca del brazo</td><td class="num">0.8° a 1.1°</td><td class="num">0.2 a 0.5 Hz</td><td>No: es una deriva lenta</td></tr>
+    <tr><td>Inercia del brazo dividida entre 4</td><td class="num">1.5°, picos de 4.8°</td><td class="num">16.5 Hz</td><td><b>Sí</b></td></tr>
+    <tr><td>Retardo de 6 ms y motor 1.5 veces más fuerte</td><td class="num">1.8°, picos de 5°</td><td class="num">11 Hz</td><td><b>Sí</b></td></tr>
+  </tbody></table>
+
+  <table>
+    <thead><tr><th>Retardo extra del equipo</th><th>Entren. 2 con filtro de 200</th><th>Entren. 3 (filtro de 150)</th><th>Entren. 4 (filtro de 300)</th></tr></thead>
+    <tbody>
+    <tr><td>6 ms</td><td>Se sostiene</td><td>Se sostiene</td><td>Se sostiene</td></tr>
+    <tr><td>10 ms</td><td>Se sostiene y oscila 1.3°</td><td><b>Sube y se cae</b></td><td>Se sostiene, 0.40°</td></tr>
+    <tr><td>14 ms</td><td>Se cae</td><td>Se cae</td><td>Se sostiene, 0.57°</td></tr>
+  </tbody></table>
+  <p>La segunda tabla explica lo que se vio en el laboratorio: la red del entrenamiento 2 se sostenía oscilando y la del entrenamiento 3 se caía. Eso sitúa el retardo real entre unos 6 y 14 ms. <span class="eti sim">Simulación</span></p>
+
+  <div class="caja aviso">
+    <p><b class="t">Cuidado con cómo se dice.</b> La inercia y el retardo del equipo se <b>dedujeron</b> comparando el comportamiento con simulaciones. No se midieron directamente.</p>
+  </div>
+
+  <h3>Los cuatro entrenamientos de levantamiento</h3>
+  <table>
+    <thead><tr><th></th><th>Entren. 1</th><th>Entren. 2</th><th>Entren. 3</th><th>Entren. 4</th></tr></thead>
+    <tbody>
+    <tr><td>Modelo de la planta</td><td>Del proyecto</td><td>Del proyecto</td><td>Oficial de Quanser</td><td>Oficial de Quanser</td></tr>
+    <tr><td>Entradas de la red</td><td>5</td><td>8</td><td>10</td><td>10</td></tr>
+    <tr><td>Voltajes</td><td>11</td><td>15</td><td>15</td><td>15</td></tr>
+    <tr><td>Retardo aleatorio</td><td>No</td><td>0 a 8 ms</td><td>0 a 6 ms</td><td>0 a 14 ms</td></tr>
+    <tr><td>Filtro</td><td>No</td><td>Externo, 200 rad/s</td><td>Entrenado, 150 rad/s</td><td>Entrenado, 300 rad/s</td></tr>
+    <tr><td>Éxito <span class="eti sim">Simulación</span></td><td>99.7 %</td><td>99.3 %</td><td>95.9 %</td><td>96.0 %</td></tr>
+    <tr><td>En el equipo <span class="eti fis">Equipo físico</span></td><td>Sube tras varios intentos y tiembla</td><td>Se sostiene, con oscilación residual</td><td>Más suave, pero se cae</td><td>Confirmar con el equipo</td></tr>
+  </tbody></table>
+  <p class="peq">Los porcentajes no son comparables entre columnas: cada entrenamiento se evaluó con sus propios QUBE aleatorios, y los de los entrenamientos 3 y 4 son más exigentes.</p>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="continua">
+  <h2>6. El filtro que protege al motor</h2>
+  <p><b>El problema.</b> La red elige entre voltajes fijos y decide cada 10 ms, así que su salida es una escalera. Cada escalón es un salto de corriente en el motor.</p>
+  <p><b>La solución y su costo.</b> Un filtro pasa bajas de segundo orden a la salida redondea los escalones. Pero todo filtro retrasa la señal, y el péndulo invertido tolera poco retraso. Cuanto más bajo es el corte, más protege y más retrasa.</p>
+
+  <h3>Cómo se eligió el corte</h3>
+  <ol>
+    <li><b>Barrido con una red que no conoce el filtro.</b> Sirvió para ver los límites. Por debajo de unos 100 rad/s el retraso tumba el péndulo. Por encima de unos 400 rad/s el filtro deja de proteger.</li>
+    <li><b>Co-diseño.</b> Se entrenó una red con cada filtro candidato dentro del lazo, y cada una se midió con su propio filtro en los mismos QUBE aleatorios.</li>
+  </ol>
+
+  <figure style="margin-top:4pt"><img src="img/proceso-filtro-codiseno.png" alt="" style="max-width:92%"><figcaption>Figura 4. Verde: redes entrenadas con el filtro. Rojo: la misma red sin entrenar con él. Entrenar con el filtro recupera el control que se pierde al añadirlo después. <span class="eti sim">Simulación</span></figcaption></figure>
+
+  <table>
+    <thead><tr><th>Retardo de lazo considerado</th><th class="num">Corte</th><th class="num">Éxito</th><th class="num">Temblor</th><th class="num">Mayor salto de corriente</th></tr></thead>
+    <tbody>
+    <tr><td>Sin filtro</td><td class="num">—</td><td class="num">93 %</td><td class="num">0.38°</td><td class="num">3.84 A</td></tr>
+    <tr><td>0 a 6 ms</td><td class="num"><b>150 rad/s</b></td><td class="num">97.9 %</td><td class="num">0.60°</td><td class="num">0.51 A</td></tr>
+    <tr><td>0 a 6 ms</td><td class="num">300 rad/s</td><td class="num">95.8 %</td><td class="num">0.53°</td><td class="num">1.36 A</td></tr>
+    <tr><td>0 a 14 ms</td><td class="num">150 rad/s</td><td class="num">93.2 %</td><td class="num">0.65°</td><td class="num">0.48 A</td></tr>
+    <tr><td>0 a 14 ms</td><td class="num"><b>300 rad/s</b></td><td class="num">95.8 %</td><td class="num">0.51°</td><td class="num">1.38 A</td></tr>
+  </tbody></table>
+
+  <div class="caja">
+    <p><b class="t">La conclusión en una frase.</b> El filtro óptimo depende del retardo que ya tiene el lazo: con poco retardo era 150 rad/s y con el retardo que mostró el equipo es 300 rad/s.</p>
+  </div>
+  <p>Frente a no filtrar, el filtro de 300 rad/s reduce la variación del voltaje 3.7 veces y el mayor salto de corriente de 3.8 A a 1.4 A. <span class="eti sim">Simulación</span></p>
+  <div class="caja aviso">
+    <p><b class="t">Un matiz que pueden preguntar.</b> El filtro protege al motor, pero no reduce el temblor del péndulo. En simulación lo aumenta un poco, por el retraso que añade.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section>
+  <h2>7. Qué se puede afirmar y qué no</h2>
+
+  <h3>Se puede afirmar con respaldo</h3>
+  <ul>
+    <li>El DQN de balance supera con claridad al Q-learning tabular en simulación: más de 99 % frente a 8.2 % en el Monte Carlo de 500 casos. <span class="eti sim">Simulación</span></li>
+    <li>La red que corre en Simulink es la misma que se entrenó: el bloque reproduce las acciones de Python paso a paso.</li>
+    <li>El DQN mantuvo el péndulo invertido en el QUBE-Servo 3. <span class="eti fis">Equipo físico</span></li>
+    <li>En la corrida del 1 de diciembre el modelo oficial siguió lo medido con un error RMS de 0.75° en el brazo y 0.73° en el péndulo. <span class="eti fis">Equipo físico</span></li>
+    <li>El filtro reduce los saltos de corriente y su corte óptimo depende del retardo. <span class="eti sim">Simulación</span></li>
+  </ul>
+
+  <div class="dos">
+    <figure><img src="img/qube-balance-experimental.jpg" alt=""><figcaption>Figura 5. Balance medido en el equipo: péndulo, brazo y voltaje. <span class="eti fis">Equipo físico</span></figcaption></figure>
+    <figure><img src="img/qube-validacion-modelo.jpg" alt=""><figcaption>Figura 6. Lo medido frente al modelo oficial con el mismo voltaje. <span class="eti fis">Equipo físico</span></figcaption></figure>
+  </div>
+
+  <h3>Conviene matizar</h3>
+  <table>
+    <thead><tr><th>Tema</th><th>Cómo decirlo</th></tr></thead>
+    <tbody>
+    <tr><td>Porcentajes de éxito</td><td>Son de simulación, con QUBE aleatorios. No son mediciones en el equipo.</td></tr>
+    <tr><td>Inercia y retardo reales</td><td>Se dedujeron al reproducir el comportamiento en simulación. No se midieron.</td></tr>
+    <tr><td>Observaciones de los entrenamientos 1 a 3 en el equipo</td><td>Son cualitativas: lo que se vio en el laboratorio y en los osciloscopios.</td></tr>
+    <tr><td>SARSA</td><td>No se probó. La comparación con SARSA es un razonamiento, no un experimento.</td></tr>
+    <tr><td>Comparación con el LQR</td><td>El LQR sirvió de referencia. No hay registros sincronizados para compararlo en cifras con el DQN.</td></tr>
+    <tr><td>Modelo oficial frente al del proyecto</td><td>Difieren en la inercia del brazo. El comportamiento del equipo favorece al oficial, pero no es una medición.</td></tr>
+  </tbody></table>
+
+  <div class="caja aviso">
+    <p><b class="t">Tres cosas por confirmar con el equipo antes de presentar.</b></p>
+    <ol>
+      <li>Con qué red se hizo la corrida del 1 de diciembre, y si el levantamiento desde abajo funcionó en el equipo con el entrenamiento 4.</li>
+      <li>Con qué red se grabó cada video.</li>
+      <li>El reporte describe dos agentes con un supervisor que conmuta entre ellos. Lo que se entrenó es una sola red que levanta y balancea. Hay que decidir cuál de las dos versiones se presenta, para no contradecirse.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================================================ 8 -->
+<section>
+  <h2>8. Preguntas probables y cómo responderlas</h2>
+
+  <div class="pregunta"><div class="q">¿Por qué DQN y no Q-learning?</div>
+  <p>Porque el estado es continuo. El Q-learning tabular necesita dividirlo en casillas y no generaliza entre ellas. Lo probamos: sostenía el péndulo con voltajes extremos y solo cumplía el criterio de balance en el 8 % de los casos. La red interpola y llegó a 99 %.</p></div>
+
+  <div class="pregunta"><div class="q">¿Probaron SARSA? ¿En qué se diferencia?</div>
+  <p>No lo probamos. SARSA actualiza con la acción que realmente tomó, incluida la exploración, y Q-learning con la mejor acción posible. SARSA tabular habría tenido la misma limitación de la tabla. Además, al ser dentro de política, no puede reutilizar la memoria de experiencias, que es una de las ventajas de DQN.</p></div>
+
+  <div class="pregunta"><div class="q">¿Por qué acciones discretas si el voltaje es continuo?</div>
+  <p>Porque DQN calcula un valor Q por acción y elige el mayor, lo que exige un conjunto finito. Es una limitación del método. La compensamos con niveles finos cerca de cero y con el filtro de salida. Para voltaje continuo habría que usar otro método, como DDPG o SAC.</p></div>
+
+  <div class="pregunta"><div class="q">¿Por qué divergió el DQN al principio y cómo lo arreglaron?</div>
+  <p>Porque la red se entrenaba contra un objetivo que ella misma movía, y los errores se amplificaban. Lo corregimos con una red objetivo que se copia cada cierto número de pasos, retornos de varios pasos, objetivos acotados y Double DQN.</p></div>
+
+  <div class="pregunta"><div class="q">¿Cómo diseñaron la recompensa?</div>
+  <p>Es 1 menos un costo cuadrático en los ángulos, las velocidades y el voltaje, con el mayor peso en el ángulo del péndulo. Si el péndulo cae, el episodio termina con −10. Para el levantamiento se añade un término que premia subir y un castigo a los cambios bruscos de voltaje.</p></div>
+
+  <div class="pregunta"><div class="q">Si funcionaba en simulación, ¿por qué falló en el equipo?</div>
+  <p>Porque el equipo no era igual al modelo. Simulando una diferencia a la vez encontramos dos: el brazo responde más rápido de lo que decía el modelo, y el lazo tiene más retardo. Después entrenamos con esas diferencias aleatorizadas.</p></div>
+
+  <div class="pregunta"><div class="q">¿Cómo saben que la red de Simulink es la que entrenaron?</div>
+  <p>El archivo exportado incluye estados de prueba y la acción que dio Python. El bloque de Simulink se ejecuta sobre esos mismos estados y debe dar las mismas acciones. Coincidieron en todos.</p></div>
+
+  <div class="pregunta"><div class="q">¿Para qué el filtro y por qué ese corte?</div>
+  <p>Para proteger al motor de los saltos de voltaje. El corte se eligió entrenando una red con cada filtro candidato y midiendo control y esfuerzo del motor. Con el retardo del equipo, el mejor compromiso fue 300 rad/s.</p></div>
+
+  <div class="pregunta"><div class="q">¿De dónde salió el modelo no lineal?</div>
+  <p>De las ecuaciones de Euler-Lagrange del péndulo rotatorio. Después se adoptó el modelo publicado por Quanser para el QUBE-Servo 3. Su implementación se comprobó con la conservación de la energía: sin motor ni fricción, la energía total no cambia.</p></div>
+
+  <div class="pregunta"><div class="q">¿Por qué usar sen α y cos α en lugar del ángulo?</div>
+  <p>Porque el ángulo salta de +180° a −180° cuando el péndulo pasa por abajo, y para la red serían dos estados muy lejanos siendo el mismo. Con seno y coseno no hay salto.</p></div>
+
+  <div class="pregunta"><div class="q">¿Qué tan robusto es?</div>
+  <p>En simulación, la red final sostiene el péndulo con la inercia del brazo entre 0.7 y 1.9 veces la oficial, el motor entre 0.8 y 1.25 veces y hasta 14 ms de retardo extra. En el equipo se observó el balance. No tenemos una estadística de éxito medida en el equipo.</p></div>
+
+  <div class="pregunta"><div class="q">¿Qué harían distinto o qué sigue?</div>
+  <p>Medir la inercia y el retardo reales a partir de corridas grabadas, en lugar de deducirlos. Probar un método de acción continua para eliminar los escalones. Y comparar en cifras contra el LQR con registros sincronizados.</p></div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section>
+  <h2>9. Guion sugerido y glosario</h2>
+
+  <h3>Guion de unos siete minutos</h3>
+  <table>
+    <thead><tr><th class="num">Min.</th><th>Qué contar</th><th>Apoyo</th></tr></thead>
+    <tbody>
+    <tr><td class="num">0 – 1</td><td>El problema: un péndulo inestable que se controla moviendo un brazo. El objetivo: que una red lo levante y lo sostenga.</td><td>Video del equipo</td></tr>
+    <tr><td class="num">1 – 2</td><td>Cómo funciona: encoders, observador, red que elige un voltaje cada 10 ms, filtro, motor.</td><td>Figura 1</td></tr>
+    <tr><td class="num">2 – 3.5</td><td>Cómo aprende: recompensa, valor Q, DQN. Por qué no una tabla: 8 % frente a 99 %.</td><td>Tabla de la sección 4</td></tr>
+    <tr><td class="num">3.5 – 5.5</td><td>El proceso: funcionaba en simulación y temblaba en el equipo. El método de cambiar una cosa a la vez. Inercia y retardo.</td><td>Figuras 2 y 3</td></tr>
+    <tr><td class="num">5.5 – 6.5</td><td>El filtro: protege al motor, cuesta retraso, y su corte óptimo depende del retardo.</td><td>Figura 4</td></tr>
+    <tr><td class="num">6.5 – 7</td><td>Resultados en el equipo, límites y qué sigue.</td><td>Figuras 5 y 6</td></tr>
+  </tbody></table>
+
+  <h3>Glosario</h3>
+  <table class="larga">
+    <thead><tr><th>Término</th><th>Significado</th></tr></thead>
+    <tbody>
+    <tr><td>Aprendizaje por refuerzo</td><td>Aprender a actuar probando y recibiendo una recompensa, sin ejemplos de la respuesta correcta.</td></tr>
+    <tr><td>Valor Q</td><td>Recompensa total esperada al tomar una acción en un estado y seguir actuando bien.</td></tr>
+    <tr><td>Factor de descuento γ</td><td>Cuánto cuentan las recompensas futuras. Se usó entre 0.99 y 0.995.</td></tr>
+    <tr><td>Exploración ε</td><td>Probabilidad de elegir una acción al azar durante el entrenamiento.</td></tr>
+    <tr><td>Fuera de política</td><td>Aprende la mejor política aunque los datos vengan de otra. Q-learning y DQN.</td></tr>
+    <tr><td>Dentro de política</td><td>Aprende el valor de la política que está ejecutando. SARSA.</td></tr>
+    <tr><td>Memoria de repetición</td><td>Almacén de transiciones pasadas del que se toman muestras al azar para entrenar.</td></tr>
+    <tr><td>Red objetivo</td><td>Copia de la red, actualizada cada cierto tiempo, con la que se calcula el objetivo.</td></tr>
+    <tr><td>Double DQN</td><td>Variante en la que una red elige la acción y la otra la evalúa, para no sobrestimar.</td></tr>
+    <tr><td>Aleatorización de la planta</td><td>Entrenar con parámetros distintos en cada episodio para que la red tolere diferencias con el equipo real.</td></tr>
+    <tr><td>Observador</td><td>Sistema que estima las velocidades a partir de los ángulos medidos.</td></tr>
+    <tr><td>Levantamiento (<i>swing-up</i>)</td><td>Maniobra de llevar el péndulo desde colgando hasta arriba.</td></tr>
+    <tr><td>Co-diseño</td><td>Elegir el filtro y entrenar la red juntos, en lugar de añadir el filtro después.</td></tr>
+  </tbody></table>
+</section>
+
+</body>
+</html>
