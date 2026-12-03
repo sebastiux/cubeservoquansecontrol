@@ -1,0 +1,1357 @@
+/* =========================================================
+   PORTAFOLIO CONTROL INTELIGENTE
+   UNIVERSIDAD IBEROAMERICANA
+
+   Layout universal:
+   IBERO | Portafolio                         ☰
+   ---------------------------------------------------------
+                         CONTENIDO
+   ========================================================= */
+
+
+/* =========================================================
+   COLORES
+   ========================================================= */
+
+$ibero-red: #EE3D42;
+$ibero-red-dark: #C92F35;
+
+$ibero-gray: #82786F;
+$ibero-black: #231F20;
+$ibero-light: #F7F6F5;
+
+$ibero-border: #E5E2E0;
+$ibero-text: #4A4543;
+
+
+/* =========================================================
+   RESET DEL LAYOUT DE JUST THE DOCS
+   ========================================================= */
+
+/*
+   Just the Docs cambia automáticamente a barra lateral
+   en pantallas grandes.
+
+   En este portafolio se elimina ese comportamiento para
+   utilizar la misma estructura horizontal en computadora,
+   tablet y celular.
+*/
+
+.side-bar {
+  position: relative !important;
+
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+
+  height: auto !important;
+  min-height: 0 !important;
+
+  background-color: transparent !important;
+
+  border-right: none !important;
+  border-bottom: none !important;
+
+  overflow: visible !important;
+
+  z-index: 300;
+}
+
+
+/* =========================================================
+   CABECERA SUPERIOR
+   ========================================================= */
+
+.site-header {
+  position: relative !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+
+  min-height: 94px;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  box-sizing: border-box;
+
+  padding: 0 2rem !important;
+
+  background-color: $ibero-red !important;
+
+  border: none !important;
+  border-bottom: none !important;
+
+  z-index: 400;
+}
+
+
+/* =========================================================
+   TÍTULO / LOGO
+   ========================================================= */
+
+.site-title {
+  display: flex !important;
+  align-items: center !important;
+
+  flex: 1 1 auto !important;
+
+  min-width: 0 !important;
+  max-width: none !important;
+
+  gap: 0.85rem;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #ffffff !important;
+
+  font-weight: 700;
+  letter-spacing: -0.3px;
+
+  text-decoration: none !important;
+
+  overflow: visible !important;
+}
+
+
+.site-title:hover,
+.site-title:focus {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+
+/* =========================================================
+   LOGO IBERO
+   ========================================================= */
+
+/*
+   El logo se inserta desde:
+
+   _includes/title.html
+
+   usando la clase:
+
+   .ibero-header-logo
+*/
+
+.ibero-header-logo {
+  display: block !important;
+
+  width: 185px !important;
+  max-width: 185px !important;
+
+  height: auto !important;
+  max-height: 72px !important;
+
+  object-fit: contain;
+  object-position: left center;
+
+  flex: 0 0 auto !important;
+
+  margin: 0 !important;
+}
+
+
+/* =========================================================
+   TEXTO "| Portafolio"
+   ========================================================= */
+
+.site-title::after {
+  content: "| Portafolio";
+
+  display: inline-block;
+
+  color: #ffffff;
+
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   BOTÓN HAMBURGUESA
+   ========================================================= */
+
+#menu-button,
+.site-button {
+  display: flex !important;
+
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex: 0 0 auto !important;
+
+  width: 48px !important;
+  height: 48px !important;
+
+  min-width: 48px !important;
+
+  margin: 0 0 0 1rem !important;
+  padding: 0 !important;
+
+  color: #ffffff !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  background-color: transparent !important;
+
+  border: none !important;
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition: background-color 0.15s ease;
+}
+
+
+#menu-button:hover,
+.site-button:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+
+#menu-button:focus,
+.site-button:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: -3px;
+}
+
+
+/* Icono hamburguesa */
+
+.site-header svg,
+.site-button svg,
+#menu-button svg {
+  display: block;
+
+  width: 30px;
+  height: 30px;
+
+  color: #ffffff !important;
+
+  fill: currentColor !important;
+  stroke: currentColor !important;
+
+  opacity: 1 !important;
+}
+
+
+/* =========================================================
+   NAVEGACIÓN
+   ========================================================= */
+
+/*
+   Cerrada por defecto tanto en computadora como en celular.
+
+   Just the Docs agrega la clase .nav-open al pulsar ☰.
+*/
+
+.site-nav {
+  display: none !important;
+
+  position: relative !important;
+
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+
+  height: auto !important;
+  max-height: none !important;
+
+  margin: 0 !important;
+
+  padding: 1rem 1.5rem 1.25rem !important;
+
+  box-sizing: border-box;
+
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+
+  background-color: $ibero-light !important;
+
+  border: none !important;
+  border-bottom: 1px solid $ibero-border !important;
+
+  z-index: 350;
+}
+
+
+/* Menú abierto */
+
+.site-nav.nav-open {
+  display: block !important;
+}
+
+
+/* =========================================================
+   LISTA DE NAVEGACIÓN
+   ========================================================= */
+
+.nav-list {
+  width: 100%;
+
+  max-width: 1120px;
+
+  margin: 0 auto !important;
+
+  padding: 0 !important;
+}
+
+
+.nav-list .nav-list-item {
+  margin: 0.1rem 0;
+}
+
+
+.nav-list .nav-list-item .nav-list-link {
+  display: block;
+
+  padding: 0.65rem 0.85rem;
+
+  color: #403B39;
+
+  border-radius: 6px;
+
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+
+/* Hover */
+
+.nav-list .nav-list-item .nav-list-link:hover {
+  color: $ibero-red !important;
+
+  background-color: rgba(238, 61, 66, 0.06);
+
+  text-decoration: none;
+}
+
+
+/* Página seleccionada */
+
+.nav-list .nav-list-item .nav-list-link.active {
+  color: $ibero-red !important;
+
+  font-weight: 700;
+
+  background-color: rgba(238, 61, 66, 0.10);
+}
+
+
+/* =========================================================
+   FOOTER INTERNO DE LA NAVEGACIÓN
+   ========================================================= */
+
+.side-bar .site-footer {
+  display: none !important;
+}
+
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+   ========================================================= */
+
+.main {
+  position: relative !important;
+
+  width: 100% !important;
+  max-width: none !important;
+
+  margin: 0 !important;
+  margin-left: 0 !important;
+
+  padding: 0 !important;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CABECERA ORIGINAL DE JUST THE DOCS
+   ========================================================= */
+
+/*
+   Evita que aparezca una segunda barra horizontal
+   con el buscador encima del contenido.
+*/
+
+.main-header {
+  display: none !important;
+}
+
+
+/* =========================================================
+   CONTENEDOR DEL CONTENIDO
+   ========================================================= */
+
+.main-content-wrap {
+  width: 100% !important;
+
+  max-width: 1120px !important;
+
+  margin: 0 auto !important;
+
+  padding: 0 !important;
+
+  box-sizing: border-box;
+}
+
+
+.main-content {
+  width: 100%;
+
+  max-width: none !important;
+
+  margin: 0 auto !important;
+
+  padding:
+    2.5rem
+    2rem
+    4rem !important;
+
+  box-sizing: border-box;
+
+  line-height: 1.7;
+
+  color: $ibero-text;
+}
+
+
+/* =========================================================
+   TÍTULO PRINCIPAL
+   ========================================================= */
+
+.main-content h1 {
+  color: $ibero-black;
+
+  font-weight: 700;
+
+  letter-spacing: -0.7px;
+
+  margin-top: 0.5rem;
+}
+
+
+/* =========================================================
+   ENCABEZADOS H2
+   ========================================================= */
+
+.main-content h2 {
+  color: $ibero-black;
+
+  font-weight: 700;
+
+  border-bottom: 1px solid #E8E5E3;
+
+  padding-bottom: 0.35rem;
+
+  margin-top: 2.5rem;
+}
+
+
+/* =========================================================
+   ENCABEZADOS H3
+   ========================================================= */
+
+.main-content h3 {
+  color: $ibero-gray;
+
+  font-weight: 650;
+
+  margin-top: 1.75rem;
+}
+
+
+/* =========================================================
+   ENCABEZADOS H4
+   ========================================================= */
+
+.main-content h4 {
+  color: $ibero-black;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   TEXTO EN NEGRITAS
+   ========================================================= */
+
+.main-content strong {
+  color: #4A4543;
+}
+
+
+/* =========================================================
+   PÁRRAFOS Y LISTAS
+   ========================================================= */
+
+.main-content p,
+.main-content li {
+  color: $ibero-text;
+}
+
+
+/* Separación de párrafos */
+
+.main-content p {
+  margin-bottom: 1rem;
+}
+
+
+/* =========================================================
+   ENLACES
+   ========================================================= */
+
+.main-content a {
+  color: $ibero-red;
+
+  text-decoration-color: rgba(238, 61, 66, 0.35);
+
+  transition:
+    color 0.15s ease,
+    text-decoration-color 0.15s ease;
+}
+
+
+.main-content a:hover {
+  color: $ibero-red-dark;
+
+  text-decoration-color: $ibero-red-dark;
+}
+
+
+/* =========================================================
+   TABLAS
+   ========================================================= */
+
+.main-content table {
+  width: 100%;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  border-radius: 7px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 2px 8px
+    rgba(0, 0, 0, 0.05);
+}
+
+
+/* Encabezado */
+
+.main-content th {
+  background-color: $ibero-red !important;
+
+  color: #ffffff !important;
+
+  font-weight: 700;
+
+  vertical-align: middle;
+}
+
+
+/* Celdas */
+
+.main-content td {
+  vertical-align: middle;
+}
+
+
+/* Alternancia ligera */
+
+.main-content tbody tr:nth-child(even) {
+  background-color: #FAF9F8;
+}
+
+
+/* =========================================================
+   BLOQUES DE CÓDIGO
+   ========================================================= */
+
+.main-content pre {
+  max-width: 100%;
+
+  overflow-x: auto;
+
+  border: 1px solid #DEDAD8;
+
+  border-radius: 8px;
+
+  padding: 1rem;
+
+  box-sizing: border-box;
+}
+
+
+/* Código en línea */
+
+.main-content code {
+  border-radius: 4px;
+}
+
+
+/* =========================================================
+   IMÁGENES
+   ========================================================= */
+
+.main-content img {
+  display: block;
+
+  max-width: 100%;
+
+  height: auto;
+
+  margin-left: auto;
+  margin-right: auto;
+
+  border-radius: 7px;
+}
+
+
+/* =========================================================
+   PIES DE FIGURA
+   ========================================================= */
+
+.main-content img + em {
+  display: block;
+
+  margin-top: 0.5rem;
+
+  color: $ibero-gray;
+
+  font-size: 0.9rem;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   DIVISORES
+   ========================================================= */
+
+.main-content hr {
+  border-color: #E8E5E3;
+
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+
+/* =========================================================
+   CITAS / NOTAS
+   ========================================================= */
+
+.main-content blockquote {
+  margin-left: 0;
+  margin-right: 0;
+
+  padding:
+    0.8rem
+    1rem;
+
+  color: $ibero-text;
+
+  background-color: #FAF9F8;
+
+  border-left: 4px solid $ibero-red;
+
+  border-radius: 0 6px 6px 0;
+}
+
+
+/* =========================================================
+   ANCLAS DE ENCABEZADOS
+   ========================================================= */
+
+.anchor-heading {
+  opacity: 0;
+
+  transition: opacity 0.2s ease;
+}
+
+
+h1:hover .anchor-heading,
+h2:hover .anchor-heading,
+h3:hover .anchor-heading,
+h4:hover .anchor-heading {
+  opacity: 1;
+}
+
+
+/* =========================================================
+   SELECCIÓN DE TEXTO
+   ========================================================= */
+
+::selection {
+  background-color: rgba(238, 61, 66, 0.20);
+}
+
+
+/* =========================================================
+   SCROLL DEL MENÚ
+   ========================================================= */
+
+.site-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+
+.site-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.site-nav::-webkit-scrollbar-thumb {
+  background-color: #C9C3BF;
+
+  border-radius: 10px;
+}
+
+
+.site-nav::-webkit-scrollbar-thumb:hover {
+  background-color: $ibero-gray;
+}
+
+
+/* =========================================================
+   BÚSQUEDA
+   ========================================================= */
+
+/*
+   Estas reglas se conservan por si search_enabled
+   vuelve a activarse en _config.yml.
+*/
+
+.search-input {
+  border-radius: 6px !important;
+}
+
+
+.search-input:focus {
+  border-color: $ibero-red !important;
+
+  box-shadow:
+    0 0 0 2px
+    rgba(238, 61, 66, 0.12) !important;
+}
+
+
+/* =========================================================
+   BOTONES
+   ========================================================= */
+
+.btn-primary {
+  background-color: $ibero-red !important;
+
+  border-color: $ibero-red !important;
+}
+
+
+.btn-primary:hover {
+  background-color: $ibero-red-dark !important;
+
+  border-color: $ibero-red-dark !important;
+}
+
+
+/* =========================================================
+   FOOTER GENERAL
+   ========================================================= */
+
+/*
+   Oculta:
+
+   "This site uses Just the Docs..."
+*/
+
+.site-footer {
+  display: none !important;
+}
+
+
+/* =========================================================
+   ECUACIONES
+   ========================================================= */
+
+/*
+   Evita que ecuaciones largas rompan el diseño
+   en dispositivos pequeños.
+*/
+
+.MathJax,
+mjx-container {
+  max-width: 100%;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 50rem) {
+
+  /* -----------------------------------------
+     Cabecera
+     ----------------------------------------- */
+
+  .site-header {
+    min-height: 80px;
+
+    padding:
+      0
+      1rem !important;
+  }
+
+
+  /* -----------------------------------------
+     Logo
+     ----------------------------------------- */
+
+  .ibero-header-logo {
+    width: 130px !important;
+    max-width: 130px !important;
+
+    max-height: 52px !important;
+  }
+
+
+  /* -----------------------------------------
+     Texto Portafolio
+     ----------------------------------------- */
+
+  .site-title {
+    gap: 0.6rem;
+  }
+
+
+  .site-title::after {
+    font-size: 1.15rem;
+  }
+
+
+  /* -----------------------------------------
+     Hamburguesa
+     ----------------------------------------- */
+
+  #menu-button,
+  .site-button {
+    width: 44px !important;
+    height: 44px !important;
+
+    min-width: 44px !important;
+
+    margin-left: 0.5rem !important;
+  }
+
+
+  #menu-button svg,
+  .site-button svg {
+    width: 27px;
+    height: 27px;
+  }
+
+
+  /* -----------------------------------------
+     Navegación
+     ----------------------------------------- */
+
+  .site-nav {
+    padding:
+      0.75rem
+      0.75rem
+      1rem !important;
+  }
+
+
+  .nav-list .nav-list-item .nav-list-link {
+    padding:
+      0.6rem
+      0.7rem;
+  }
+
+
+  /* -----------------------------------------
+     Contenido
+     ----------------------------------------- */
+
+  .main-content {
+    padding:
+      2rem
+      1.25rem
+      3rem !important;
+
+    line-height: 1.6;
+  }
+
+
+  /* -----------------------------------------
+     Título principal
+     ----------------------------------------- */
+
+  .main-content h1 {
+    font-size: 2.2rem;
+  }
+
+
+  /* -----------------------------------------
+     Tablas
+     ----------------------------------------- */
+
+  .main-content table {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* =========================================================
+   CELULARES PEQUEÑOS
+   ========================================================= */
+
+@media (max-width: 30rem) {
+
+  /* -----------------------------------------
+     Cabecera
+     ----------------------------------------- */
+
+  .site-header {
+    min-height: 72px;
+
+    padding:
+      0
+      0.75rem !important;
+  }
+
+
+  /* -----------------------------------------
+     Logo
+     ----------------------------------------- */
+
+  .ibero-header-logo {
+    width: 105px !important;
+    max-width: 105px !important;
+
+    max-height: 44px !important;
+  }
+
+
+  /* -----------------------------------------
+     Título
+     ----------------------------------------- */
+
+  .site-title {
+    gap: 0.45rem;
+  }
+
+
+  .site-title::after {
+    font-size: 1rem;
+  }
+
+
+  /* -----------------------------------------
+     Hamburguesa
+     ----------------------------------------- */
+
+  #menu-button,
+  .site-button {
+    width: 42px !important;
+    height: 42px !important;
+
+    min-width: 42px !important;
+
+    margin-left: 0.35rem !important;
+  }
+
+
+  #menu-button svg,
+  .site-button svg {
+    width: 25px;
+    height: 25px;
+  }
+
+
+  /* -----------------------------------------
+     Contenido
+     ----------------------------------------- */
+
+  .main-content {
+    padding:
+      1.75rem
+      1rem
+      2.5rem !important;
+  }
+
+
+  /* -----------------------------------------
+     Título principal
+     ----------------------------------------- */
+
+  .main-content h1 {
+    font-size: 1.9rem;
+  }
+
+
+  /* -----------------------------------------
+     Encabezados
+     ----------------------------------------- */
+
+  .main-content h2 {
+    font-size: 1.45rem;
+  }
+
+
+  .main-content h3 {
+    font-size: 1.15rem;
+  }
+
+
+  /* -----------------------------------------
+     Tablas
+     ----------------------------------------- */
+
+  .main-content table {
+    font-size: 0.82rem;
+  }
+}
+
+
+/* =========================================================
+   PANTALLAS MUY ANCHAS
+   ========================================================= */
+
+/*
+   Mantiene una longitud de línea cómoda incluso en
+   monitores grandes.
+*/
+
+@media (min-width: 90rem) {
+
+  .main-content-wrap {
+    max-width: 1180px !important;
+  }
+
+
+  .main-content {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+  }
+
+
+  .nav-list {
+    max-width: 1180px;
+  }
+}
+
+
+/* =========================================================
+   COMPONENTES DEL REPORTE
+   (resumen, notas, índice, figuras, videos, bitácora)
+   ========================================================= */
+
+/* ---- Tarjetas de resumen ---- */
+
+.resumen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+
+  margin: 1.5rem 0 2rem;
+}
+
+.resumen-card {
+  padding: 1rem 1.1rem;
+
+  background-color: #ffffff;
+
+  border: 1px solid $ibero-border;
+  border-top: 4px solid $ibero-red;
+  border-radius: 8px;
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.resumen-card .valor {
+  display: block;
+
+  color: $ibero-black;
+
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.resumen-card .etiqueta {
+  display: block;
+
+  margin-top: 0.35rem;
+
+  color: $ibero-text;
+
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.resumen-card .origen {
+  display: inline-block;
+
+  margin-top: 0.6rem;
+}
+
+
+/* ---- Etiquetas de origen de la evidencia ---- */
+
+.origen {
+  padding: 0.1rem 0.55rem;
+
+  border-radius: 999px;
+
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.origen-sim {
+  color: #2F5D8A;
+  background-color: #E8F0F8;
+}
+
+.origen-fisico {
+  color: #1F6B45;
+  background-color: #E4F4EA;
+}
+
+.origen-descartado {
+  color: #6B625C;
+  background-color: #EEEBE9;
+}
+
+
+/* ---- Notas destacadas ---- */
+
+.main-content .nota,
+.main-content .alcance {
+  margin: 1.2rem 0;
+  padding: 0.85rem 1.1rem;
+
+  border-radius: 0 6px 6px 0;
+}
+
+.main-content .nota {
+  background-color: #FAF9F8;
+  border-left: 4px solid $ibero-gray;
+}
+
+.main-content .alcance {
+  background-color: #FFF8E8;
+  border-left: 4px solid #D9A21B;
+}
+
+.main-content .nota > :last-child,
+.main-content .alcance > :last-child {
+  margin-bottom: 0;
+}
+
+
+/* ---- Índice de la página ---- */
+
+.main-content .indice {
+  margin: 1.5rem 0 2rem;
+  padding: 0.9rem 1.2rem;
+
+  background-color: $ibero-light;
+
+  border: 1px solid $ibero-border;
+  border-radius: 8px;
+}
+
+.main-content .indice > summary,
+.main-content details.plegable > summary {
+  cursor: pointer;
+
+  color: $ibero-black;
+
+  font-weight: 700;
+}
+
+.main-content .indice ul {
+  margin-top: 0.6rem;
+  margin-bottom: 0;
+}
+
+.main-content .indice li {
+  margin: 0.15rem 0;
+}
+
+
+/* ---- Bloques plegables ---- */
+
+.main-content details.plegable {
+  margin: 1.2rem 0;
+  padding: 0.8rem 1.1rem;
+
+  border: 1px solid $ibero-border;
+  border-radius: 8px;
+}
+
+.main-content details.plegable[open] > summary {
+  margin-bottom: 0.9rem;
+}
+
+
+/* ---- Pies de figura ---- */
+
+.main-content .pie-figura {
+  margin-top: 0.5rem;
+  margin-bottom: 1.8rem;
+
+  color: $ibero-gray;
+
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+
+/* ---- Videos ---- */
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+
+  max-width: 760px;
+
+  margin: 1.5rem auto;
+}
+
+.videos-grid figure {
+  margin: 0;
+}
+
+.videos-grid video {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  border-radius: 8px;
+
+  background-color: #000000;
+}
+
+.videos-grid figcaption {
+  margin-top: 0.6rem;
+
+  color: $ibero-text;
+
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+
+/* ---- Bitácora de entrenamientos ---- */
+
+.bitacora {
+  margin: 1.5rem 0 2rem;
+  padding-left: 1.3rem;
+
+  border-left: 3px solid $ibero-border;
+}
+
+.bitacora .paso {
+  position: relative;
+
+  margin-bottom: 1.4rem;
+}
+
+.bitacora .paso::before {
+  content: "";
+
+  position: absolute;
+  top: 0.45rem;
+  left: -1.72rem;
+
+  width: 0.75rem;
+  height: 0.75rem;
+
+  background-color: $ibero-red;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 2px $ibero-red;
+}
+
+.bitacora .paso.descartado::before {
+  background-color: $ibero-gray;
+
+  box-shadow: 0 0 0 2px $ibero-gray;
+}
+
+.bitacora .paso-titulo {
+  display: block;
+
+  color: $ibero-black;
+
+  font-weight: 700;
+}
+
+.bitacora .paso p {
+  margin: 0.25rem 0 0;
+}
+
+
+/* ---- Tablas anchas en pantallas pequeñas ---- */
+
+.tabla-ancha {
+  overflow-x: auto;
+}
+
+
+/* ---- Figuras verticales (capturas) ---- */
+
+.main-content img.figura-media {
+  width: 100%;
+  max-width: 560px;
+}
+
+
+/* ---- Botones dentro del contenido ---- */
+
+.main-content a.btn,
+.main-content a.btn:hover {
+  color: #ffffff;
+
+  text-decoration: none;
+  background-image: none;
+}

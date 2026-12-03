@@ -1,0 +1,37 @@
+
+title: "IBERO | Control Inteligente"
+description: "Proyecto Final — Equipo 3, Péndulo 2, QUBE-Servo 3"
+
+# Tema visual Just the Docs
+remote_theme: just-the-docs/just-the-docs
+
+# Plugin necesario para cargar el tema remoto
+plugins:
+  - jekyll-remote-theme
+
+# Configuracion visual
+color_scheme: ibero
+search_enabled: true
+heading_anchors: false
+nav_enabled: true
+
+# GitHub Pages
+url: "https://sebastiux.github.io"
+baseurl: "/cubeservoquansecontrol"
+
+# Enlaces del menu superior
+aux_links:
+  "Código en GitHub":
+    - "https://github.com/vmolvera/Proyecto_Final_Control_Inteligente-/tree/main/codigo_fuente"
+  "Repositorio de entrega":
+    - "https://github.com/vmolvera/Proyecto_Final_Control_Inteligente-"
+
+aux_links_new_tab: true
+gh_edit_link: false
+
+# Mantener los README de código fuera de la navegación del portafolio
+defaults:
+  - scope:
+      path: "codigo_fuente"
+    values:
+      nav_exclude: true
